@@ -5,7 +5,7 @@ const fs = require('fs');
 function createWindow() {
   const win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 380, minHeight: 600,
-    title: 'Calcul Schelă – Giovani Construct',
+    title: 'Calcul Schelă',
     icon: path.join(__dirname, 'icon.ico'),
     backgroundColor: '#151718',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }

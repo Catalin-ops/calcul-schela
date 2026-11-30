@@ -1,4 +1,4 @@
-# Calcul Schelă – Giovani Construct
+# Calcul Schelă
 
 Aplicație Android pentru calculul necesarului de schelă de fațadă pe cadre: din dimensiunile blocului rezultă lista de cadre, podine, balustrade, plinte, diagonale, scări, ancoraje și accesorii, cu greutate și număr de curse de transport.
 

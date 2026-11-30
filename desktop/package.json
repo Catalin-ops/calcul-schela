@@ -1,9 +1,9 @@
 {
   "name": "calcul-schela",
   "version": "1.0.0",
-  "description": "Calcul Schelă – Giovani Construct",
+  "description": "Calcul Schelă",
   "main": "main.js",
-  "author": "Giovani Construct",
+  "author": "Dsecure",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
@@ -14,7 +14,7 @@
     "electron-builder": "24.13.3"
   },
   "build": {
-    "appId": "ro.giovaniconstruct.calculschela",
+    "appId": "ro.dsecure.calculschela",
     "productName": "Calcul Schela",
     "files": ["main.js", "preload.js", "index.html", "icon.ico", "lib/**/*"],
     "directories": { "output": "dist" },

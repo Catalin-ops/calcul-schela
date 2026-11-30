@@ -1,4 +1,4 @@
-package ro.giovaniconstruct.calculschela;
+package ro.dsecure.calculschela;
 
 import android.app.Activity;
 import android.content.ClipData;

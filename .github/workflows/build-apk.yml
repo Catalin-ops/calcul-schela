@@ -36,7 +36,7 @@ jobs:
           make_latest: true
           files: CalculSchela.apk
           body: |
-            Calcul Schelă (Giovani Construct).
+            Calcul Schelă.
             - Android: CalculSchela.apk – descarcă pe telefon și instalează (permite „surse necunoscute” dacă îți cere).
             - Windows: CalculSchela-Setup.exe (instalare cu scurtătură pe desktop) sau CalculSchela-Portable.exe (pornește direct, fără instalare).
 
