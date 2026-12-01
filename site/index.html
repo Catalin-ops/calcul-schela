@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul Schelă – Dsecure</title>
+<meta name="description" content="Aplicație pentru firme de schele: necesarul de schelă de fațadă din schița clădirii, verificare pe fațadă și dosar tehnic PDF. Personalizată la cerere de Dsecure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* fundal: rețea de schelă (montanți, traverse, diagonale galbene, plintă roșie), estompată spre text */
+/* VOICE: practic, de șantier, sigur pe el – vorbește cu patronul unei firme de schele.
+   IDEA: o planșă tehnică – grilă de calc, cote, cartuș în colț; pagina se citește ca un dosar.
+   PICTURE: captura aplicației pe planșa cu grilă, cu coperta dosarului tehnic așezată peste ea.
+   COLOUR and TYPE: oțel zincat deschis, cerneală închisă, roșu de plintă ca accent; Barlow Condensed + Barlow.
+   LAYOUT: bandă de titlu cu imaginea, galerie orizontală, funcții în grilă, dosarul în planșe, cerere pe e-mail. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef1f3,#0f151a);--panel:light-dark(#ffffff,#161e25);--ink:light-dark(#121a21,#e8edf1);
+  --muted:light-dark(#56636e,#9aa7b2);--line:light-dark(#cfd6dc,#2a3640);--grid:light-dark(#dfe5ea,#1b252e);
+  --red:#d8312a;--red-ink:#ffffff;--steel:light-dark(#22313d,#c7d2db);--band:light-dark(#18232c,#0a0f13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px)}h2{font-size:clamp(30px,3.4vw,42px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.grid-bg{position:relative;isolation:isolate;background:radial-gradient(120% 90% at 85% 10%,light-dark(#ffffff,#18222b) 0%,var(--bg) 60%)}
+.grid-bg::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22240%22%20viewBox%3D%220%200%20220%20240%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%237d8e9b%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%200v240M120%200v240%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M10%206h110M10%20126h110%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M10%20126L120%206%22%20stroke%3D%22%23e0a800%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M120%20126L230%206M10%20240L120%20126%22%20stroke%3D%22%23e0a800%22%20stroke-width%3D%222.2%22%20stroke-opacity%3D%22.0%22/%3E%3Cpath%20d%3D%22M120%206h100M120%20126h100%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M120%20246L220%20126%22%20stroke%3D%22%23e0a800%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M10%20120h110%22%20stroke%3D%22%23d8312a%22%20stroke-width%3D%224%22%20stroke-opacity%3D%22.7%22/%3E%3C/g%3E%3C/svg%3E");background-size:220px 240px;background-position:right -40px bottom -30px;opacity:.5;
+  -webkit-mask-image:linear-gradient(100deg,transparent 18%,#000 62%);mask-image:linear-gradient(100deg,transparent 18%,#000 62%)}
+#dosar.grid-bg::before{opacity:.3;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:700 24px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.brand b{color:var(--red)}.brand span{font:500 14px Barlow,sans-serif;color:var(--muted)}
+nav .links{display:flex;gap:6px 18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{text-decoration:none;color:var(--muted);font-weight:500;padding:8px 0}nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:6px;font:600 16px Barlow,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;color:var(--muted);margin:18px 0 26px;max-width:36em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{margin-top:18px;font-size:14.5px;color:var(--muted);border-left:3px solid var(--red);padding-left:12px}
+.pic{position:relative;padding-bottom:12%}
+.pic .screen{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(10,20,30,.45);background:var(--panel)}
+.pic .screen img{display:block;width:100%;height:auto}
+.pic .sheet{position:absolute;right:-2%;bottom:0;width:46%;border:1px solid var(--line);background:#fff;box-shadow:0 18px 40px -16px rgba(10,20,30,.5);transform:rotate(2.2deg)}
+.pic .sheet img{display:block;width:100%;height:auto}
+.pic .tag{position:absolute;left:4%;bottom:3%;background:var(--band);color:#fff;font:600 14px Barlow,sans-serif;padding:8px 12px;border-radius:4px}
+.dark{background:var(--band);color:#e8edf1}.dark .muted{color:#a9b5bf}
+.muted{color:var(--muted)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head p{max-width:40em}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(86%,760px);scroll-snap-align:start;margin:0;background:#fff;border-radius:8px;overflow:hidden;color:#121a21}
+.gal figure button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.gal img{display:block;width:100%;height:340px;object-fit:cover;object-position:top left}
+.gal figcaption{padding:12px 16px 16px;font-size:15px}.gal figcaption b{display:block;font:700 20px "Barlow Condensed",sans-serif}
+.galnav{display:flex;gap:8px}.galnav .btn{border-color:#e8edf1;color:#e8edf1;min-width:46px;padding:10px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.feats div{background:var(--panel);padding:22px}
+.feats svg{width:34px;height:34px;color:var(--red);margin-bottom:10px}
+.feats h3{margin-bottom:6px}.feats p{color:var(--muted);font-size:15.5px}
+.sheets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sheets button{padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;border-radius:4px;overflow:hidden;text-align:left;color:#121a21}
+.sheets img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.sheets span{display:block;padding:8px 10px;font:600 15px Barlow,sans-serif;border-top:1px solid #dde3e8}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.list li{padding-left:28px;position:relative}.list li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps div{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.steps div::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif}
+form{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:16px Barlow,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;background:var(--bg)}
+.chips input{width:18px;height:18px;accent-color:var(--red)}
+.out{display:none;border:1px dashed var(--red);border-radius:6px;padding:14px;font-size:15px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0;max-height:220px;overflow:auto}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+dialog{border:0;padding:0;max-width:min(96vw,1500px);max-height:94vh;background:#fff;border-radius:6px}
+dialog::backdrop{background:rgba(5,10,15,.82)}
+dialog img{display:block;max-width:min(96vw,1500px);max-height:calc(94vh - 52px);object-fit:contain}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;color:#121a21;font-weight:600}
+dialog .bar button{min-height:40px;min-width:40px;border:0;background:#121a21;color:#fff;border-radius:4px;font-size:18px;cursor:pointer}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.gal img{height:230px}nav .links{margin-left:0;width:100%}.pic .sheet{width:52%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="https://dsecure.ro"><span style="font:700 24px 'Barlow Condensed',sans-serif;color:var(--ink)"><b>D</b>secure</span><span>Calcul Schelă</span></a>
+  <div class="links"><a href="#capturi">Capturi</a><a href="#functii">Ce face</a><a href="#dosar">Dosar tehnic</a><a href="#personalizare">Personalizare</a><a href="#cerere">Cerere</a></div>
+</div></nav>
+
+<header class="band grid-bg"><div class="wrap hero">
+  <div>
+    <h1>Necesarul de schelă de fațadă, din schiță până la dosarul tehnic</h1>
+    <p class="lead">Desenezi conturul clădirii, pui înălțimile, iar aplicația scoate lista completă de material, desenele pe fiecare fațadă, verificarea pentru schelar și dosarul tehnic în PDF.</p>
+    <div class="acts"><a class="btn pri" href="#cerere">Cere varianta pentru firma ta</a><a class="btn" href="#capturi">Vezi cum arată</a></div>
+    <p class="note">Aplicație pentru Windows, lucrează și fără internet. Nu se descarcă de aici: o adaptăm pe sistemul de schelă și pe modul de lucru al firmei tale.</p>
+  </div>
+  <div class="pic">
+    <div class="screen"><img src="img/s1-calcul.jpg" alt="Ecranul principal: date proiect, totaluri și planul schelei în jurul clădirii" width="1600" height="1000"></div>
+    <div class="sheet"><img src="img/r1-coperta.jpg" alt="Coperta dosarului tehnic generat de aplicație" width="1400" height="920"></div>
+    <span class="tag">Date de exemplu</span>
+  </div>
+</div></header>
+
+<section class="band dark" id="capturi"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Cum arată</h2><p class="muted" style="margin-top:8px">Capturi din aplicație, pe un proiect de exemplu. Apasă pe o imagine ca s-o vezi mare.</p></div>
+    <div class="galnav"><button class="btn" id="gPrev" aria-label="Captura anterioară">←</button><button class="btn" id="gNext" aria-label="Captura următoare">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Capturi din aplicație"></div>
+</div></section>
+
+<section class="band" id="functii"><div class="wrap">
+  <div class="sec-head"><div><h2>Ce face aplicația</h2><p class="muted" style="margin-top:8px">Gândită împreună cu o echipă de schelari și verificată pe schele montate.</p></div></div>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section class="band grid-bg" id="dosar"><div class="wrap">
+  <div class="sec-head"><div><h2>Dosarul tehnic, gata de semnat</h2><p class="muted" style="margin-top:8px">Un singur PDF A3 cu 9 planșe, cu antetul și logo-ul firmei tale. PDF-ul păstrează și datele proiectului: îl trimiți cuiva, iar el îl redeschide în aplicație.</p></div></div>
+  <div class="sheets" id="sheets"></div>
+</div></section>
+
+<section class="band" id="personalizare"><div class="wrap two">
+  <div>
+    <h2>Fiecare firmă montează altfel. Aplicația se potrivește pe voi.</h2>
+    <p class="muted" style="margin-top:14px">Nu există cont și nu se descarcă de pe site. Ne spuneți cum lucrați, iar noi pregătim aplicația pe datele voastre și v-o instalăm.</p>
+    <ul class="list">
+      <li>Sistemul de schelă: lățimea cadrelor, lungimea traveelor, podinele, greutățile pieselor</li>
+      <li>Regulile voastre de montaj: diagonale, ancorare, colțuri, parapet, balustrade pe interior</li>
+      <li>Antetul, logo-ul și datele firmei pe raport și pe dosar</li>
+      <li>Stocul vostru, camionul, prețurile pentru ofertă</li>
+      <li>Mai multe firme sau puncte de lucru în aceeași aplicație</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Cum se face</h3>
+    <div class="steps">
+      <div><p><b>Ne scrieți</b> din formularul de mai jos ce sistem de schelă folosiți și ce vreți să facă aplicația.</p></div>
+      <div><p><b>Stabilim împreună</b> regulile de calcul, pe un proiect real de-al vostru, și le verificăm cu necesarul montat.</p></div>
+      <div><p><b>Primiți aplicația</b> instalată pe calculatoarele firmei, cu antetul vostru și cu instruire scurtă.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="cerere"><div class="wrap two">
+  <div>
+    <h2>Cerere de personalizare</h2>
+    <p class="muted" style="margin-top:14px">Completați câteva rânduri și apăsați „Trimite pe e-mail”. Se deschide programul de e-mail cu mesajul gata scris. Vă răspundem cu o propunere.</p>
+    <p style="margin-top:18px">E-mail: <a id="mailTxt" href="mailto:office@dsecure.ro">office@dsecure.ro</a></p>
+  </div>
+  <form id="f" novalidate>
+    <div class="row"><label>Nume<input id="fn" autocomplete="name" required></label><label>Firma<input id="ff" autocomplete="organization"></label></div>
+    <div class="row"><label>Telefon<input id="ft" type="tel" autocomplete="tel"></label><label>E-mail<input id="fe" type="email" autocomplete="email"></label></div>
+    <div><p style="font-weight:600;font-size:15px;margin-bottom:8px">Ce vă interesează</p>
+      <div class="chips" id="chips"></div></div>
+    <label>Ce sistem de schelă folosiți și ce ați vrea să facă aplicația<textarea id="fm" placeholder="de ex. cadre 1,05 × 2,00, travee 2,07, podine de 0,32; vrem oferta cu prețurile noastre"></textarea></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="submit">Trimite pe e-mail</button><button class="btn" type="button" id="cp" style="border-color:var(--line)">Copiază mesajul</button></div>
+    <div class="out" id="out" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span><b>Dsecure</b> · DigitalSecureIt · supraveghere video, soluții IT, aplicații</span><a href="https://dsecure.ro">dsecure.ro</a></div></footer>
+
+<dialog id="dlg"><div class="bar"><span id="dlgT"></span><button id="dlgX" aria-label="Închide">✕</button></div><img id="dlgI" alt=""></dialog>
+
+<script>
+{
+const MAIL='office@dsecure.ro';
+const SHOTS=[
+ ['s1-calcul','Calculul','Datele proiectului în stânga, totalurile și planul schelei în jurul clădirii în dreapta.'],
+ ['s2-schita','Schița conturului','Desenezi clădirea cu degetul sau cu mouse-ul. Laturi oblice, înălțimi diferite pe aceeași fațadă, cote cu zecimale.'],
+ ['s3-elevatie','Elevația pe fațadă','Cadre, podine, diagonale, scări și ancore, desenate pe fiecare fațadă, cu înălțimile și parapetul.'],
+ ['s4-verificare','Verificare pe fațadă','Travee, cadre, diagonale, scări, ancore și m² de schelă pe fiecare latură, ca schelarul să poată număra.'],
+ ['s5-lista','Lista de materiale','Fiecare piesă cu dimensiunea, cantitatea, regula după care s-a calculat și greutatea. Cantitățile se pot corecta.']];
+const FEATS=[
+ ['M4 20h16M6 20V6l6-3 6 3v14M9 10h6M9 14h6','Schița clădirii','Contur desenat sau scris pe cote, cu laturi oblice, colțuri interioare și exterioare, porțiuni cu înălțimi diferite.'],
+ ['M5 4v16M12 4v16M19 4v16M5 9h14M5 15h14','Necesar complet','Cadre, terminale de parapet, podine, podine cu trapă, balustrade pe exterior și interior, plinte, diagonale, bazete, ancore, cuple.'],
+ ['M4 18l6-6 4 4 6-8','Pe fiecare fațadă','m² de schelă, niveluri și piese pe fiecare latură. Parapet de 2 m sau 2 + 1 m și bazetă aleasă pe fiecare parte.'],
+ ['M7 3h8l4 4v14H7zM10 12h6M10 16h6','Dosar tehnic PDF','Memoriu, breviar de calcul, caiet de sarcini, planuri, elevații, PV de recepție și registru de verificări.'],
+ ['M3 17h13l3-4h2v4M6 17a2 2 0 1 0 0 .1M16 17a2 2 0 1 0 0 .1M3 13h12V7H3z','Stoc și transport','Ce lipsește din stoc, încărcarea pe camion pe paleți, etapele de livrare pe măsură ce urcă schela.'],
+ ['M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6','Ofertă','Preț pe m² pentru montaj și chirie, transport, durată și număr de oameni, calculate din proiect.'],
+ ['M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4','Lucrează offline','Aplicație Windows care merge și pe șantier fără internet. Proiectele se salvează pe calculator.'],
+ ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Antetul firmei','Logo, CUI, adresă și telefon pe fiecare planșă, logo transparent pe fundal, chenar simplu pentru tipar.']];
+const SHEETS=[['r1-coperta','Copertă și borderou'],['r2-memoriu','Memoriu tehnic'],['r3-breviar','Breviar de calcul'],['r4-caiet','Caiet de sarcini'],['r5-plan','Plan și detalii'],['r6-elevatii','Elevații pe tronsoane'],['r7-necesar','Necesar de materiale'],['r8-pv','PV de recepție']];
+const CHIPS=['Calculul necesarului','Dosarul tehnic PDF','Stoc și transport','Ofertă','Mai multe firme'];
+
+const gal=document.getElementById('gal');
+gal.innerHTML=SHOTS.map(([f,t,d],i)=>`<figure><button data-src="img/${f}.jpg" data-t="${t}"><img src="img/${f}.jpg" alt="${t}" loading="${i?'lazy':'eager'}"></button><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+document.getElementById('feats').innerHTML=FEATS.map(([p,t,d])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('sheets').innerHTML=SHEETS.map(([f,t],i)=>`<button data-src="img/${f}.jpg" data-t="Planșa ${i+1} · ${t}"><img src="img/${f}.jpg" alt="${t}" loading="lazy"><span>${i+1}. ${t}</span></button>`).join('');
+document.getElementById('chips').innerHTML=CHIPS.map((c,i)=>`<label><input type="checkbox" value="${c}" ${i<2?'checked':''}>${c}</label>`).join('');
+
+const step=d=>{ const it=[...gal.children], w=gal.scrollLeft; let k=it.findIndex(f=>f.offsetLeft-gal.offsetLeft>=w-4); if(k<0) k=0; const n=Math.max(0,Math.min(it.length-1,k+d)); gal.scrollTo({left:it[n].offsetLeft-gal.offsetLeft,behavior:'smooth'}); };
+document.getElementById('gPrev').addEventListener('click',()=>step(-1));
+document.getElementById('gNext').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault();step(-1);} if(e.key==='ArrowRight'){e.preventDefault();step(1);} });
+
+const dlg=document.getElementById('dlg');
+document.addEventListener('click',e=>{ const b=e.target.closest('button[data-src]'); if(!b) return;
+  document.getElementById('dlgI').src=b.dataset.src; document.getElementById('dlgI').alt=b.dataset.t; document.getElementById('dlgT').textContent=b.dataset.t;
+  if(dlg.showModal) dlg.showModal(); });
+document.getElementById('dlgX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+
+const v=id=>document.getElementById(id).value.trim();
+const msg=()=>{ const ch=[...document.querySelectorAll('#chips input:checked')].map(c=>c.value);
+  return {subject:'Cerere personalizare Calcul Schelă'+(v('ff')?' – '+v('ff'):''),
+    body:`Nume: ${v('fn')}\nFirma: ${v('ff')}\nTelefon: ${v('ft')}\nE-mail: ${v('fe')}\nMă interesează: ${ch.join(', ')||'-'}\n\n${v('fm')}`}; };
+const out=document.getElementById('out');
+const show=(t,m)=>{ out.className='out on'; out.innerHTML=''; const p=document.createElement('p'); p.textContent=t; out.appendChild(p); if(m){ const pre=document.createElement('pre'); pre.textContent=m.subject+'\n\n'+m.body; out.appendChild(pre);} };
+document.getElementById('f').addEventListener('submit',e=>{ e.preventDefault();
+  if(!v('fn')||(!v('ft')&&!v('fe'))){ show('Scrieți numele și un telefon sau un e-mail, ca să vă putem răspunde.'); return; }
+  const m=msg(); location.href=`mailto:${MAIL}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  show(`Dacă nu s-a deschis programul de e-mail, copiați mesajul de mai jos și trimiteți-l la ${MAIL}.`,m); });
+document.getElementById('cp').addEventListener('click',async()=>{ const m=msg();
+  try{ await navigator.clipboard.writeText(m.subject+'\n\n'+m.body); show(`Mesajul a fost copiat. Trimiteți-l la ${MAIL}.`); }
+  catch(err){ show(`Copiați mesajul de mai jos și trimiteți-l la ${MAIL}.`,m); } });
+}
+</script>
+</body>
+</html>
